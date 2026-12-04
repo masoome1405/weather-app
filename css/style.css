@@ -1,0 +1,38 @@
+body {
+    margin: 0;
+    font-family: sans-serif;
+}
+
+.weather-page {
+    
+    max-width: 1440px;
+    height: 844px;
+    background: linear-gradient(180deg,
+            #0B7DA1,
+            #33AADD,
+            #2DC8EA);
+            color: white;
+            display: flex;
+       flex-direction: column;
+       align-items: flex-start;
+           
+      
+}
+.temperature{
+    display: flex;
+    gap: 16px;
+    text-align: center;
+}
+.current-card{
+  
+       display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    margin-right: 80px;
+   
+}
+.current-card img{
+     width: 200px;
+    height: auto;
+}

@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,9 +8,23 @@
     <link rel="stylesheet" href="./css/style.css">
     <script src="js/app.js" defer></script>
 </head>
-<body>
-   <h1 id="title">اپلیکیشن آب و هوا</h1> 
-   <p id="message">در حال آماده سازی...</p>
 
+<body>
+    <main class="weather-page">
+        <h1 id="title">اپلیکیشن آب و هوا</h1>
+        <p id="message">در حال آماده سازی...</p>
+        <section class="current-card">
+            <img src="./image/Sun cloud angled rain.svg" alt="sun cloud">
+            <h2 id="temperature"></h2>
+            <p id="description"></p>
+            <section class="temperature">
+                
+                <p>حداکثر<span id="max"></span></p>
+                <p> حداقل<span id="min"></span></p>
+            </section>
+
+        </section>
+    </main>
 </body>
+
 </html>
