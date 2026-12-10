@@ -1,38 +1,236 @@
 body {
     margin: 0;
-    font-family: sans-serif;
+    font-family: "Vazirmatn";
+}
+
+@font-face {
+    font-family: "Vazirmatn";
+    src: url("../font/Vazirmatn-Regular.ttf");
 }
 
 .weather-page {
-    
+
     max-width: 1440px;
     height: 844px;
     background: linear-gradient(180deg,
             #0B7DA1,
             #33AADD,
             #2DC8EA);
-            color: white;
-            display: flex;
-       flex-direction: column;
-       align-items: flex-start;
-           
-      
-}
-.temperature{
+    color: white;
     display: flex;
-    gap: 16px;
-    text-align: center;
+    flex-direction: column;
+    align-items: flex-start;
+    position: relative;
+    margin: 0 auto;
+
 }
-.current-card{
-  
-       display: flex;
+
+.top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+
+    box-sizing: border-box;
+    padding: 30px 35px;
+}
+
+.search-box input {
+    border: none;
+    outline: none;
+    background-color: transparent;
+    font-family: inherit;
+    font-size: 16px;
+    color: white;
+    height: 50px;
+
+
+}
+
+.search-box {
+
+    border: 1px solid white;
+    border-radius: 30px;
+    padding: 0 15px;
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    gap: 10px;
+    height: 50px;
+}
+
+.date {
+    font-weight: 300;
+    font-size: 20px;
+
+}
+
+.city {
+    position: relative;
+    width: 412px;
+    z-index: 20;
+
+}
+
+.city-style {
+    list-style: none;
+    background: white;
+    margin: 4px 0;
+    padding: 8px 16px;
+    position: absolute;
+    color: #506177;
+    left: 0;
+    right: 0;
+    display: none;
+    border-radius: 16px;
+    box-sizing: border-box;
+    font-size: 16px;
+    line-height: 24px;
+
+}
+
+.city-style li {
+    padding: 10px 0;
+    border-bottom: 1px solid #e2e8f0;
+    cursor: pointer;
+}
+.city-style li:hover {
+    background-color: #f1f5f9;
+    color: #0B7DA1;
+    border-radius: 8px;
+    padding-right: 8px;
+}
+
+.city-style li:last-child {
+    border-bottom: none;
+
+}
+
+.temperature {
+    display: flex;
+    gap: 24px;
+    font-size: 16px;
+    margin-top: 4px;
+    opacity: 0.9;
+}
+
+#temperature {
+    font-size: 56px;
+    font-weight: 700;
+    margin: 0;
+}
+
+#description {
+    font-size: 20px;
+    margin: 0;
+}
+
+.current-card {
+
+    display: flex;
     flex-direction: column;
     align-items: center;
     text-align: center;
     margin-right: 80px;
-   
+    margin-top: 20px;
+    gap: 10px;
+
 }
-.current-card img{
-     width: 200px;
+
+.current-card h2,
+.current-card p {
+    margin: 0;
+}
+
+.current-card img {
+    width: 250px;
     height: auto;
+}
+
+.wave-bg {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.search-box input::placeholder {
+    color: white;
+}
+
+.forecast-card {
+    display: flex;
+    flex-direction: column;
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(10px);
+    flex: 1;
+    width: 844px;
+    height: 448px;
+    border-radius: 20px;
+    box-sizing: border-box;
+}
+
+.card {
+    display: flex;
+    align-items: flex-start;
+    gap: 200px;
+    z-index: 10;
+    position: relative;
+    box-sizing: border-box;
+
+
+}
+
+.forecast-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+    padding: 16px 24px;
+
+}
+
+.forecast-title h2 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 500;
+
+}
+
+
+.forecast-row {
+    display: grid;
+
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 0px 24px;
+    box-sizing: border-box;
+    gap: 16px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+
+}
+
+.forecast-row:last-child {
+    border-bottom: none;
+}
+
+.forecast-row p {
+    margin: 0;
+    font-size: 16px;
+}
+
+.forecast-row img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.forecast-temps {
+    display: flex;
+    gap: 24px;
+    justify-self: end;
+    /* چسباندن دماها به سمت چپ ردیف */
+    opacity: 0.9;
 }
