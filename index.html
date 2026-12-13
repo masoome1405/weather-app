@@ -1,15 +1,63 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>weather app</title>
     <link rel="stylesheet" href="./css/style.css">
     <script src="js/app.js" defer></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
+
 <body>
-   <h1 id="title">اپلیکیشن آب و هوا</h1> 
-   <p id="message">در حال آماده سازی...</p>
+    <main class="weather-page">
+
+
+        <header class="top-header">
+            <div class="city">
+                <div class="search-box">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <input type="text" placeholder="نام شهر">
+                </div>
+                <ul class="city-style">
+                    <li><i class="fa-solid fa-location-dot"></i> تهران، تهران</li>
+                    <li><i class="fa-solid fa-location-dot"></i> شیراز، فارس</li>
+                    <li><i class="fa-solid fa-location-dot"></i> شیروان، خراسان شمالی</li>
+                    <li><i class="fa-solid fa-location-dot"></i> شیرگاه، مازندران</li>
+                    <li><i class="fa-solid fa-location-dot"></i> شیرود، مازندران</li>
+                </ul>
+            </div>
+
+            <div>
+                <p class="date">سه شنبه ۱۴ شهریور</p>
+            </div>
+        </header>
+        <div class="card">
+            <section class="current-card">
+                <img src="./image/Sun cloud angled rain.svg" alt="sun cloud">
+                <h2 id="temperature"></h2>
+                <p id="description"></p>
+                <section class="temperature">
+
+                    <p><span id="max"></span> حداکثر</p>
+                    <p> <span id="min"></span> حداقل</p>
+                </section>
+
+            </section>
+            <section class="forecast-card">
+                <div class="forecast-title"> <i class="fa-regular fa-calendar-days"></i>
+                    <h2>پیش بینی روزهای آینده</h2>
+                </div>
+                <div id="forecast-list">
+                  </div>
+                </div>
+
+            </section>
+        </div>
+        <img class="wave-bg" src="./wave/Group.svg" alt="wave">
+    </main>
 
 </body>
+
 </html>
