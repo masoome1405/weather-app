@@ -4,21 +4,21 @@ const weather = {
     temperature: "۱۴",
     description: "باران ملایم",
     min: "۱۷",
-    max:"۲۱"
+    max: "۲۱"
 
 };
+
 
 
 function renderCurrent(weather) {
     document.querySelector("#temperature").textContent = weather.temperature + "°";
     document.querySelector("#description").textContent = weather.description
-    document.querySelector("#min").textContent = weather.min + "°"  ;
-    document.querySelector("#max").textContent =   weather.max + "°";
+    document.querySelector("#min").textContent = weather.min + "°";
+    document.querySelector("#max").textContent = weather.max + "°";
 
 }
 renderCurrent(weather)
-console.log("به اپلیکیشن آب و هوا خوش آمدید!");
-console.log("فایل جاوااسکریپت با موفقیت به HTMLمتصل شد.");
+
 
 const cities = [
     {
@@ -27,6 +27,8 @@ const cities = [
         description: "باران ملایم",
         min: "۱۷",
         max: "۲۱",
+        latitude: 35.6892,
+        longitude: 51.3890,
         forecast: [
             { day: "چهارشنبه", icon: "./icon/Moon cloud fast wind.svg", max: "۱۸", min: "۱۱" },
             { day: "پنج‌شنبه", icon: "./icon/Cloud little rain.svg", max: "۱۵", min: "۱۰" },
@@ -42,6 +44,8 @@ const cities = [
         description: "آفتابی",
         min: "۱۹",
         max: "۲۹",
+        latitude: 29.5918,
+        longitude: 52.5837,
         forecast: [
             { day: "چهارشنبه", icon: "./icon/Cloud little rain.svg", max: "۲۸", min: "۱۸" },
             { day: "پنج‌شنبه", icon: "./icon/Moon cloud fast wind.svg", max: "۳۰", min: "۲۰" },
@@ -53,6 +57,43 @@ const cities = [
     }
 ];
 
+function getWeatherDescription(code) {
+    if (code === 2) {
+        return "نیمه ابری";
+    }
+    else if (code === 1) {
+        return "عمدتاً صاف";
+    }
+    else if (code === 3) {
+        return "ابری";
+    }
+    else if (code === 61) {
+        return "باران ملایم";
+    }
+    else {
+        return "وضعیت نامشخص";
+    }
+}
+function getWeatherIcon(code) {
+    if (code === 0) {
+        return "./icon/Sun.svg";
+    }
+    else if (code === 1) {
+        return "./icon/Sun.svg";
+    }
+    else if (code === 2) {
+        return "./icon/Sun.svg";
+    }
+    else if (code === 3) {
+        return "./icon/Cloud 3 zap.svg";
+    }
+    else if (code === 61) {
+        return "./icon/Cloud little rain.svg";
+    }
+    else {
+        return "./icon/Sun cloud mid rain.svg";
+    }
+}
 function renderCurrent(weather) {
     document.querySelector("#temperature").textContent = weather.temperature + "°";
     document.querySelector("#description").textContent = weather.description;
@@ -102,16 +143,65 @@ const cityItems = document.querySelectorAll(".city-style li");
 searchBox.addEventListener("click", function () {
     cityList.style.display = "block";
 });
-
+const message = document.createElement("p");
+message.className = "message-loading";
+message.textContent = "در حال دریافت اطلاعات...";
+const weatherPage = document.querySelector(".weather-page");
+weatherPage.append(message);
 for (const item of cityItems) {
-    item.addEventListener("click", function () {
+    item.addEventListener("click", async function () {
         searchInput.value = item.textContent;
         cityList.style.display = "none";
+        message.textContent = "در حال دریافت اطلاعات...";
+        message.style.display = "block";
+
 
         for (const city of cities) {
             if (item.textContent.includes(city.name)) {
-                renderCurrent(city);
-                renderForecast(city.forecast);
+                const url = `https://api.open-meteo.com/v1/forecast?latitude=${city.latitude}&longitude=${city.longitude}&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&forecast_days=7&timezone=auto`;
+                try {
+                    const response = await fetch(url);
+                    if (!response.ok) {
+                        throw new Error("خطا در دریافت اطلاعات از سرور");
+                    }
+                    const data = await response.json();
+                    message.style.display = "none";
+                    const realWeather = {
+                        temperature: data.current.temperature_2m,
+                        description: getWeatherDescription(data.current.weather_code),
+                        min: data.daily.temperature_2m_min[0],
+                        max: data.daily.temperature_2m_max[0]
+
+                    };
+                    const weekDays = [
+                        "یکشنبه",
+                        "دوشنبه",
+                        "سه‌شنبه",
+                        "چهارشنبه",
+                        "پنجشنبه",
+                        "جمعه",
+                        "شنبه"
+                    ];
+                    const realForecast = [];
+                    for (let i = 1; i <= 6; i++) {
+                        const date = new Date(data.daily.time[i]);
+                        const dayName = weekDays[date.getDay()];
+                        realForecast.push({
+                            day: dayName,
+                            icon: getWeatherIcon(data.daily.weather_code[i]),
+                            max: data.daily.temperature_2m_max[i],
+                            min: data.daily.temperature_2m_min[i]
+                        });
+
+                    }
+                    renderCurrent(realWeather);
+                    renderForecast(realForecast);
+                } catch (error) {
+                    console.log(error);
+
+                    message.style.display = "block";
+                    message.textContent = "دریافت اطلاعات با مشکل مواجه شد. لطفاً دوباره تلاش کنید.";
+                }
             }
         }
     });
