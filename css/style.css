@@ -231,7 +231,7 @@ body {
     display: flex;
     gap: 24px;
     justify-self: end;
-    /* چسباندن دماها به سمت چپ ردیف */
+  
     opacity: 0.9;
 }
 .message-loading {
@@ -246,4 +246,112 @@ body {
      padding: 24px 32px;
     border-radius: 12px;
     font-size: 16px;
+}
+
+.weather-page.day {
+    background: linear-gradient(
+        180deg,
+        #0B7DA1,
+        #33AADD,
+        #2DC8EA
+    );
+    color: white;
+}
+
+
+.weather-page.night {
+    background: linear-gradient(
+        167.44deg,
+        #08244F 0%,
+        #134CB5 47.38%,
+        #0B42AB 100%
+    );
+    color: white;
+}
+
+
+.weather-page.night .forecast-card {
+    background: rgba(10, 20, 50, 0.35);
+}
+
+@media (max-width: 480px) {
+
+    .weather-page {
+        width: 100%;
+        min-height: 100vh;
+        height: auto;
+        padding-bottom: 30px;
+    }
+
+    .top-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+        padding: 20px 16px;
+    }
+
+    .date {
+        font-size: 16px;
+    }
+
+    .city {
+        width: 100%;
+    }
+
+    .search-box {
+        width: 100%;
+    }
+
+    .search-box input {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .card {
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        gap: 24px;
+        padding: 0 16px;
+    }
+
+    .current-card {
+        margin: 0;
+        width: 100%;
+    }
+
+    .current-card img {
+        width: 180px;
+    }
+
+    .forecast-card {
+        width: 100%;
+        height: auto;
+        flex: none;
+    }
+
+    .forecast-title {
+        padding: 16px;
+    }
+
+    .forecast-row {
+        padding: 8px 12px;
+        gap: 8px;
+    }
+
+    .forecast-row p {
+        font-size: 13px;
+    }
+
+    .forecast-row img {
+        width: 32px;
+        height: 32px;
+    }
+
+    .forecast-temps {
+        gap: 10px;
+    }
+      body {
+        overflow-x: hidden;
+    }
 }

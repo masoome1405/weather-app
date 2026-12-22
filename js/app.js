@@ -3,10 +3,13 @@
 const weather = {
     temperature: "۱۴",
     description: "باران ملایم",
+    code: 61,
+
     min: "۱۷",
     max: "۲۱"
 
 };
+const weatherIcon = document.querySelector(".current-card img");
 
 
 
@@ -99,6 +102,7 @@ function renderCurrent(weather) {
     document.querySelector("#description").textContent = weather.description;
     document.querySelector("#min").textContent = weather.min + "°";
     document.querySelector("#max").textContent = weather.max + "°";
+    weatherIcon.src = getWeatherIcon(weather.code);
 }
 
 function renderForecast(list) {
@@ -132,14 +136,12 @@ function renderForecast(list) {
     }
 }
 
-renderCurrent(cities[0]);
 renderForecast(cities[0].forecast);
 
 const searchBox = document.querySelector(".search-box");
 const searchInput = document.querySelector(".search-box input");
 const cityList = document.querySelector(".city-style");
 const cityItems = document.querySelectorAll(".city-style li");
-
 searchBox.addEventListener("click", function () {
     cityList.style.display = "block";
 });
@@ -148,9 +150,16 @@ message.className = "message-loading";
 message.textContent = "در حال دریافت اطلاعات...";
 const weatherPage = document.querySelector(".weather-page");
 weatherPage.append(message);
+const savedCity = localStorage.getItem("selectedCity");
+
+if (savedCity) {
+    searchInput.value = savedCity;
+}
 for (const item of cityItems) {
     item.addEventListener("click", async function () {
         searchInput.value = item.textContent;
+        localStorage.setItem("selectedCity", item.textContent);
+
         cityList.style.display = "none";
         message.textContent = "در حال دریافت اطلاعات...";
         message.style.display = "block";
@@ -169,6 +178,8 @@ for (const item of cityItems) {
                     const realWeather = {
                         temperature: data.current.temperature_2m,
                         description: getWeatherDescription(data.current.weather_code),
+                        code: data.current.weather_code,
+
                         min: data.daily.temperature_2m_min[0],
                         max: data.daily.temperature_2m_max[0]
 
@@ -206,3 +217,43 @@ for (const item of cityItems) {
         }
     });
 }
+if (savedCity) {
+    for (const item of cityItems) {
+        if (item.textContent.trim() === savedCity.trim()) {
+            item.click();
+            break;
+        }
+    }
+}
+
+function getTheme(hour) {
+    if (hour >= 6 && hour < 18) {
+        return "day";
+    } else {
+        return "night";
+    }
+}
+
+const now = new Date();
+const hour = now.getHours();
+const theme = getTheme(hour);
+weatherPage.classList.add(theme);
+
+console.log(theme);
+const dateElement = document.querySelector(".date");
+
+function updateDate() {
+    const now = new Date();
+
+    const persianDate = new Intl.DateTimeFormat("fa-IR", {
+        weekday: "long",
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+    }).format(now);
+
+    dateElement.textContent = persianDate;
+}
+
+updateDate();
+
